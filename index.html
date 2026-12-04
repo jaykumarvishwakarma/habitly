@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitly - Habit Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <h1 class="brand">
+                <span>🌱</span>
+                Habitly
+            </h1>
+            <p class="date">Tuesday, 1 December 2026</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <p class="small-title">YOUR PERSONAL HABIT TRACKER</p>
+            <h2>Build better habits.</h2>
+            <p>Small steps every day lead to big changes.</p>
+        </section>
+
+        <section class="progress" aria-labelledby="progress-heading">
+            <h2 id="progress-heading">My Progress</h2>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <div class="stat-name">
+                        <span class="circle green">✓</span>
+                        <span>TODAY</span>
+                    </div>
+                    <strong>3/5</strong>
+                    <p>Done today</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-name">
+                        <span class="circle yellow">🔥</span>
+                        <span>PERSONAL BEST</span>
+                    </div>
+                    <strong>12 days</strong>
+                    <p>Best streak</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-name">
+                        <span class="circle blue">↗</span>
+                        <span>THIS WEEK</span>
+                    </div>
+                    <strong>78%</strong>
+                    <p>Weekly progress</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="habits" aria-labelledby="habits-heading">
+            <div class="section-heading">
+                <div>
+                    <h2 id="habits-heading">Today's Habits</h2>
+                    <p>Stay consistent, one habit at a time.</p>
+                </div>
+                <span class="habit-count">5 habits</span>
+            </div>
+
+            <div class="habit-grid">
+                <article class="habit-card">
+                    <div class="card-top">
+                        <span class="emoji">💧</span>
+                        <span class="streak">🔥 7 days</span>
+                    </div>
+                    <h3>Drink Water</h3>
+                    <p class="description">
+                        Drink 8 glasses of water during the day.
+                    </p>
+                    <div class="card-bottom">
+                        <span class="category">HEALTH</span>
+                        <button type="button">Complete</button>
+                    </div>
+                </article>
+
+                <article class="habit-card">
+                    <div class="card-top">
+                        <span class="emoji">📚</span>
+                        <span class="streak">🔥 12 days</span>
+                    </div>
+                    <h3>Read Books</h3>
+                    <p class="description">
+                        Read at least 20 pages every day.
+                    </p>
+                    <div class="card-bottom">
+                        <span class="category">LEARNING</span>
+                        <button type="button">Complete</button>
+                    </div>
+                </article>
+
+                <article class="habit-card">
+                    <div class="card-top">
+                        <span class="emoji">🏃</span>
+                        <span class="streak">🔥 5 days</span>
+                    </div>
+                    <h3>Exercise</h3>
+                    <p class="description">
+                        Move your body for 30 minutes.
+                    </p>
+                    <div class="card-bottom">
+                        <span class="category">FITNESS</span>
+                        <button type="button">Complete</button>
+                    </div>
+                </article>
+
+                <article class="habit-card">
+                    <div class="card-top">
+                        <span class="emoji">🧘</span>
+                        <span class="streak">🔥 9 days</span>
+                    </div>
+                    <h3>Meditate</h3>
+                    <p class="description">
+                        Spend 10 quiet minutes with yourself.
+                    </p>
+                    <div class="card-bottom">
+                        <span class="category">WELLNESS</span>
+                        <button type="button">Complete</button>
+                    </div>
+                </article>
+
+                <article class="habit-card">
+                    <div class="card-top">
+                        <span class="emoji">💻</span>
+                        <span class="streak">🔥 4 days</span>
+                    </div>
+                    <h3>Practice Coding</h3>
+                    <p class="description">
+                        Practice and improve your coding skills.
+                    </p>
+                    <div class="card-bottom">
+                        <span class="category">PRODUCTIVITY</span>
+                        <button type="button">Complete</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>
+            Built with the CodGen Frontend Internship |
+            <a href="https://codgen.in">codgen.in</a>
+        </p>
+    </footer>
+</body>
+</html>

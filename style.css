@@ -1,0 +1,472 @@
+
+/* =====================================
+    ROOT VARIABLES
+===================================== */
+
+:root {
+    /* CodGen Colours */
+    --navy: #0B1F3A;
+    --teal: #14B8A6;
+    --teal-dark: #0f9488;
+    --background: #F8FAFC;
+    --white: #ffffff;
+    --text: #334155;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+
+    /* Spacing Scale: Multiples of 8px */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+
+    /* Reusable Design Values */
+    --radius-card: 12px;
+    --shadow-card: 0 4px 16px rgba(11, 31, 58, 0.06);
+    --shadow-hover: 0 8px 24px rgba(11, 31, 58, 0.12);
+}
+
+
+/* =====================================
+   RESET AND GLOBAL STYLES
+===================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--background);
+    color: var(--navy);
+    font-family: "Inter", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
+    background: var(--navy);
+    color: var(--white);
+    padding: var(--space-2) 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.brand span {
+    margin-right: 4px;
+}
+
+.date {
+    color: #dbe4ef;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   INTRO SECTION
+===================================== */
+
+main.container {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-6);
+}
+
+.intro {
+    background: var(--navy);
+    border-radius: var(--radius-card);
+    color: var(--white);
+    padding: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.small-title {
+    color: #5eead4;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: var(--space-1);
+}
+
+.intro h2 {
+    font-size: 34px;
+    margin-bottom: var(--space-1);
+}
+
+.intro > p:last-child {
+    color: #cbd5e1;
+}
+
+
+/* =====================================
+   SUMMARY STATISTICS
+===================================== */
+
+.progress {
+    margin-bottom: var(--space-5);
+}
+
+.progress h2,
+.section-heading h2 {
+    margin-bottom: var(--space-2);
+    font-size: 22px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-3);
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.stat-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+}
+
+.circle {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-card);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+.green {
+    background: #ccfbf1;
+    color: var(--teal-dark);
+}
+
+.yellow {
+    background: #fff7ed;
+}
+
+.blue {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 4px;
+}
+
+.stat-card p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+
+/* =====================================
+ HABIT SECTION HEADING
+===================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.section-heading h2 {
+    margin-bottom: 4px;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.habit-count {
+    background: #ccfbf1;
+    color: var(--teal-dark);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: var(--space-1) var(--space-2);
+    white-space: nowrap;
+}
+
+
+/* =====================================
+ HABIT CARDS GRID
+===================================== */
+
+.habit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.habit-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+
+    padding: var(--space-3);
+
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.habit-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
+}
+
+.emoji {
+    width: 52px;
+    height: 52px;
+
+    background: var(--background);
+    border-radius: var(--radius-card);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 26px;
+}
+
+.streak {
+    background: #ccfbf1;
+    color: var(--teal-dark);
+
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+
+    padding: var(--space-1);
+    white-space: nowrap;
+}
+
+.habit-card h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.description {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: var(--space-3);
+    flex-grow: 1;
+}
+
+.card-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-2);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.category {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+ COMPLETE BUTTON
+===================================== */
+
+button {
+    background: var(--teal);
+    border: none;
+    border-radius: 8px;
+    color: var(--white);
+
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    padding: var(--space-1) var(--space-2);
+
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+button:hover {
+    background: var(--teal-dark);
+    transform: translateY(-1px);
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+    background: var(--navy);
+    color: #cbd5e1;
+
+    text-align: center;
+    font-size: 13px;
+
+    padding: var(--space-3) var(--space-2);
+}
+
+.footer a {
+    color: #5eead4;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   TABLET RESPONSIVE - 768px
+===================================== */
+
+@media (max-width: 768px) {
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .habit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================
+    MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding-left: var(--space-2);
+        padding-right: var(--space-2);
+    }
+
+    .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: var(--space-1);
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .intro {
+        padding: var(--space-3);
+    }
+
+    .intro h2 {
+        font-size: 26px;
+    }
+
+    .stats,
+    .habit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .habit-count {
+        font-size: 10px;
+        padding: var(--space-1);
+    }
+
+}
+
+
+/* =====================================
+ SMALL PHONE - 360px
+===================================== */
+
+@media (max-width: 380px) {
+
+    .container {
+        padding-left: var(--space-2);
+        padding-right: var(--space-2);
+    }
+
+    .intro h2 {
+        font-size: 24px;
+    }
+
+    .card-bottom {
+        flex-wrap: wrap;
+    }
+
+    button {
+        padding: var(--space-1);
+    }
+
+}
