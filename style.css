@@ -1,7 +1,7 @@
-
-/* =====================================
+﻿
+/*
     ROOT VARIABLES
-===================================== */
+ */
 
 :root {
     /* CodGen Colours */
@@ -29,9 +29,9 @@
 }
 
 
-/* =====================================
+/*
    RESET AND GLOBAL STYLES
-===================================== */
+ */
 
 * {
     box-sizing: border-box;
@@ -53,9 +53,9 @@ body {
 }
 
 
-/* =====================================
+/*
    HEADER
-===================================== */
+ */
 
 .header {
     background: var(--navy);
@@ -85,9 +85,9 @@ body {
 }
 
 
-/* =====================================
+/*
    INTRO SECTION
-===================================== */
+ */
 
 main.container {
     padding-top: var(--space-4);
@@ -119,10 +119,38 @@ main.container {
     color: #cbd5e1;
 }
 
+.quote-card {
+    background: #e9fbf8;
+    border-left: 4px solid var(--teal);
+    border-radius: var(--radius-card);
+    margin: -16px 0 var(--space-5);
+    padding: var(--space-3);
+}
 
-/* =====================================
+.quote-label {
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: var(--space-1);
+}
+
+.quote-text {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.quote-author {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: var(--space-1);
+}
+
+
+/*
    SUMMARY STATISTICS
-===================================== */
+ */
 
 .progress {
     margin-bottom: var(--space-5);
@@ -204,9 +232,9 @@ main.container {
 }
 
 
-/* =====================================
+/*
  HABIT SECTION HEADING
-===================================== */
+ */
 
 .section-heading {
     display: flex;
@@ -236,9 +264,9 @@ main.container {
 }
 
 
-/* =====================================
+/*
  HABIT CARDS GRID
-===================================== */
+ */
 
 .habit-grid {
     display: grid;
@@ -330,10 +358,28 @@ main.container {
     font-weight: 700;
 }
 
+.habit-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
-/* =====================================
+.complete-btn {
+    background: var(--teal);
+}
+
+.complete-btn.completed {
+    background: var(--navy);
+}
+
+.complete-btn.completed:hover {
+    background: #173b5e;
+}
+
+
+/*
  COMPLETE BUTTON
-===================================== */
+ */
 
 button {
     background: var(--teal);
@@ -358,9 +404,9 @@ button:hover {
 }
 
 
-/* =====================================
+/*
    FOOTER
-===================================== */
+ */
 
 .footer {
     background: var(--navy);
@@ -383,9 +429,9 @@ button:hover {
 }
 
 
-/* =====================================
+/*
    TABLET RESPONSIVE - 768px
-===================================== */
+ */
 
 @media (max-width: 768px) {
 
@@ -400,9 +446,9 @@ button:hover {
 }
 
 
-/* =====================================
+/*
     MOBILE RESPONSIVE
-===================================== */
+ */
 
 @media (max-width: 600px) {
 
@@ -446,9 +492,9 @@ button:hover {
 }
 
 
-/* =====================================
+/*
  SMALL PHONE - 360px
-===================================== */
+ */
 
 @media (max-width: 380px) {
 
@@ -469,4 +515,125 @@ button:hover {
         padding: var(--space-1);
     }
 
+}
+
+/*Add habit from
+
+*/
+.add-habit-form{
+    display: flex;
+    gap: 12px;
+    margin: 20px 0 12px;
+
+
+}
+.add-habit-form input{
+    flex: 1;
+    min-width:0;
+    padding: 12px 15px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+
+}
+
+.add-habit-form input:focus{
+    border-color: #14b8a6;
+
+}
+
+.add-btn{
+    background: #14b8a6;
+    color: #fff;
+    border: none;
+    padding:12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.emoji-picker{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom: 12px;
+
+}
+
+.emoji-option{
+    border: 1px solid #e2e8f0;
+    background: white;
+    padding: 7px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+
+
+}
+
+
+.emoji-option.selected{
+    border: 2px solid #14b8a6;
+    background: #e6fffb;
+
+}
+
+/* Form Messages*/
+
+.form-message{
+    min-height: 20px;
+    font-size: 13px;
+    margin-bottom: 12px;
+
+}
+
+.form-message.error{
+    color:#dc2626;
+
+}
+
+.form-message.success{
+    color: #16a34a;
+
+}
+
+/* Delete Button*/
+
+.delete-btn{
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 8px 12px ;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+.delete-btn:hover{
+    background:#fecaca;
+
+
+}
+
+.empty-state{
+    text-align: center;
+    padding: 35px 15px;
+    background: white;
+    border-radius: 12px;
+    grid-column: 1 / -1;
+
+
+}
+
+@media( max-width:480px){
+    .add-habit-form{
+        flex-direction: column;
+    }
+    .add-btn{
+        width: 100%;
+    }
 }
