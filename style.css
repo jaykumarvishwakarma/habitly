@@ -364,15 +364,26 @@ main.container {
 }
 
 .complete-btn {
-    background: var(--teal);
+    background: #0f9488;
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.complete-btn:hover {
+    background: #0f766e;
 }
 
 .complete-btn.completed {
-    background: var(--navy);
+    background: #15803d;
 }
 
 .complete-btn.completed:hover {
-    background: #173b5e;
+    background: #166534;
 }
 
 
