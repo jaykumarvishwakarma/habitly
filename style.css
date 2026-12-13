@@ -1,4 +1,4 @@
-/*
+﻿/*
     ROOT VARIABLES
  */
 
@@ -639,7 +639,44 @@ button:hover {
 
 
 }
+.quote-section{
+    margin-bottom:32px;
 
+}
+
+.quote-card{
+    background: #0B1F3A;
+    color:#ffffff;
+    padding:28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(11, 31, 58, 0.08);
+
+}
+.quote-text{
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 16px;
+    line-height: 1.7;
+
+}
+.quote-icon {
+    display: inline-block;
+    color: #5eead4;
+    font-size: 14px;
+    font-weight: 700;
+    background: rgba(94, 234, 212, 0.1);
+    padding: 8px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+#quote-author{
+    color: #5eead4;
+    text-align: right;
+    margin-top: 12px;
+    font-size: 14px;
+
+}
 @media(max-width:480px) {
     .add-habit-form {
         flex-direction: column;

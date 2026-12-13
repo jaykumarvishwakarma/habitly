@@ -375,7 +375,8 @@ function setupEmojiPicker() {
         "🏃": "Exercise",
         "🧘": "Meditate",
         "💻": "Practice Coding",
-        "🎯": "Set Daily Goals"
+        "🎯": "Set Daily Goals",
+
     };
 
     emojiPicker.addEventListener("click", event => {
@@ -435,3 +436,54 @@ if (habitGrid) {
 setupEmojiPicker();
 updateDate();
 renderHabits();
+
+
+async function loadDailyQuote() {
+    const quoteText = document.getElementById("quote-text");
+    const quoteAuthor = document.getElementById("quote-author");
+
+    if (!quoteText || !quoteAuthor) return;
+
+    const fallbackQuotes = [
+        {
+            quote: "Success is the sum of small efforts repeated day in and day out.",
+            author: "Robert Collier"
+        },
+        {
+            quote: "Great things are done by a series of small things brought together.",
+            author: "Vincent van Gogh"
+        },
+        {
+            quote: "Believe you can and you're halfway there.",
+            author: "Theodore Roosevelt"
+        }
+    ];
+
+    quoteText.textContent = "Loading...";
+    quoteAuthor.textContent = "";
+
+    try {
+        const response = await fetch("https://dummyjson.com/quotes/random");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch quote");
+        }
+
+        const data = await response.json();
+
+        quoteText.textContent = `"${data.quote}"`;
+        quoteAuthor.textContent = `— ${data.author}`;
+
+    } catch (error) {
+        console.error("Quote API Error:", error);
+
+        const randomQuote = fallbackQuotes[
+            Math.floor(Math.random() * fallbackQuotes.length)
+        ];
+
+        quoteText.textContent = `"${randomQuote.quote}"`;
+        quoteAuthor.textContent = `— ${randomQuote.author}`;
+    }
+}
+
+loadDailyQuote();
