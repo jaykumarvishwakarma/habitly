@@ -52,7 +52,7 @@
                         <span class="circle yellow">🔥</span>
                         <span>PERSONAL BEST</span>
                     </div>
-                    <strong>12 days</strong>
+                    <strong id="best-streak">0 days</strong>
                     <p>Best streak</p>
                 </article>
 
@@ -61,21 +61,32 @@
                         <span class="circle blue">↗</span>
                         <span>THIS WEEK</span>
                     </div>
-                    <strong>78%</strong>
+                    <strong id="weekly-progress">0%</strong>
                     <p>Weekly progress</p>
                 </article>
             </div>
         </section>
 
-<section class="quote-section">
-    <div class="quote-card">
-        <span class="quote-icon"> Daily Motivation</span>
+    <!--Weekly Progress Chart-->
+    <section class="weekly-chart-section">
+        <div class="section-heading">
+            <div>
+                <h2>Weekly Activity</h2>
+                <p>Your habit completion over the last 7 days</p>
+            </div>
+        </div>
+        <div class="weekly-chart" id="weekly-chart"></div>
+    </section>
 
-        <p id="quote-text">Loading...</p>
+        <section class="quote-section">
+            <div class="quote-card">
+                <span class="quote-icon"> Daily Motivation</span>
 
-        <p id="quote-author"></p>
-    </div>
-</section>
+                <p id="quote-text">Loading...</p>
+
+                <p id="quote-author"></p>
+            </div>
+        </section>
 
 
 
@@ -112,6 +123,20 @@
 
             <p id="form-message" class="form-message" aria-live="polite"></p>
 
+            <!-- HABIT FILTERS -->
+            <div class="habit-filters">
+                <button class="filter-btn active" data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-filter="done">
+                    Done Today
+                </button>
+
+                <button class="filter-btn" data-filter="pending">
+                    Pending
+                </button>
+            </div>
             <div class="habit-grid" id="habit-grid"></div>
 
         </section>

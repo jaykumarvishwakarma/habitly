@@ -1,4 +1,4 @@
-﻿/*
+/*
     ROOT VARIABLES
  */
 
@@ -500,6 +500,138 @@ button:hover {
     }
 
 }
+.habit-streak {
+    color: #f97316;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.habit-filters{
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+
+
+}
+.filter-btn{
+    padding: 9px 18px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.filter-btn:hover{
+    background: #f1f5f9;
+
+}
+
+.filter-btn.active{
+    background: #15803d;
+    color: white;
+    border-color: #15803d;
+}
+
+/* Weekly progress Chart*/
+
+.weekly-chart-section{
+    background: #ffffff;
+    padding: 24px;
+    margin: 25px 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+
+}
+
+.weekly-chart{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 16px;
+    min-height: 220px;
+    padding: 25px 10px 5px;
+
+}
+
+.chart-day{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex: 1;
+    height: 190px;
+
+}
+
+.chart-bar-wrapper{
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 45px;
+    height: 150px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.chart-bar{
+    width: 100%;
+    min-height: 0;
+    background: #a78bfa;
+    border-radius: 8px;
+    transition: height 0.3s ease;
+}
+
+.chart-day.today .chart-bar{
+    background: #6366f1;
+}
+
+.chart-label{
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+
+}
+.chart-day.today .chart-label{
+    color: #4f46e5;
+    font-weight: 700;
+}
+
+.chart-percentage{
+    font-size: 12px;
+    color: #334155;
+    font-weight: 600;
+
+}
+
+@media (max-width:480px)  {
+    .weekly-chart-section{
+        padding: 16px;
+    }
+    .weekly-chart{
+        gap:8px;
+        padding-inline: 0;
+
+    }
+
+    .chart-bar-wrapper{
+        max-width: 32px;
+    }
+
+    .chart-label,
+    .chart-percentage{
+        font-size: 10px;
+    }
+
+}
+
 
 
 /*
