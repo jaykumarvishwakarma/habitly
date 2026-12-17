@@ -1,4 +1,4 @@
-/*
+﻿/*
     ROOT VARIABLES
  */
 
@@ -59,9 +59,11 @@ body {
 .header {
     background: var(--navy);
     color: var(--white);
-    padding: var(--space-2) 0;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
-
 .header-content {
     display: flex;
     align-items: center;
