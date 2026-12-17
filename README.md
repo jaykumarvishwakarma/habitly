@@ -13,15 +13,9 @@ Habitly is a responsive, browser-based habit tracker for building and maintainin
 - Persist habits in browser local storage
 - Load a daily motivational quote, with fallback quotes when offline or unavailable
 
-## Run locally
+## Live website
 
-Open `index.html` in a web browser, or serve the project with a local static server:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
+[Visit Habitly](https://jaykumarvishwakarma.github.io/habitly/)
 
 ## Project structure
 
