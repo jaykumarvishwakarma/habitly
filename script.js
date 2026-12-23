@@ -482,9 +482,39 @@ document.querySelectorAll(".filter-btn").forEach(button => {
     });
 });
 
+// Dark mode
+function setupTheme() {
+    const themeToggle = document.getElementById("theme-toggle");
+    if (!themeToggle) return;
+
+    applyTheme(document.documentElement.dataset.theme);
+
+    themeToggle.addEventListener("click", () => {
+        const currentTheme = document.documentElement.dataset.theme;
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        localStorage.setItem("habitly-theme", nextTheme);
+    });
+}
+
+function applyTheme(theme) {
+    const themeToggle = document.getElementById("theme-toggle");
+    document.documentElement.dataset.theme = theme;
+
+    if (!themeToggle) return;
+
+    const isDark = theme === "dark";
+    themeToggle.textContent = isDark ? "☀️" : "🌙";
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+    themeToggle.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+}
 
 // Initialize APP
 
+setupTheme();
 setupEmojiPicker();
 updateDate();
 renderHabits();

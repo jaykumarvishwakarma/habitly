@@ -5,6 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Habitly - Habit Tracker</title>
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("habitly-theme");
+            const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.theme = savedTheme || systemTheme;
+        }());
+    </script>
 
     <link rel="icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +28,16 @@
                 <span>🌱</span>
                 Habitly
             </h1>
-            <p class="date" id="current-date"></p>
+            <div class="header-actions">
+                <p class="date" id="current-date"></p>
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Toggle dark mode"
+                    title="Toggle dark mode"
+                >🌙</button>
+            </div>
         </div>
     </header>
 

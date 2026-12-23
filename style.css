@@ -3,6 +3,7 @@
  */
 
 :root {
+    color-scheme: light;
     /* CodGen Colours */
     --navy: #0B1F3A;
     --teal: #14B8A6;
@@ -12,6 +13,7 @@
     --text: #334155;
     --text-muted: #64748b;
     --border: #e2e8f0;
+    --surface: #ffffff;
 
     /* Spacing Scale: Multiples of 8px */
     --space-1: 8px;
@@ -25,6 +27,27 @@
     --radius-card: 12px;
     --shadow-card: 0 4px 16px rgba(11, 31, 58, 0.06);
     --shadow-hover: 0 8px 24px rgba(11, 31, 58, 0.12);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --navy: #14213A;
+    --background: #0B1220;
+    --surface: #14213A;
+    --white: #F1F5F9;
+    --text: #E2E8F0;
+    --text-muted: #A8B4C5;
+    --border: #29384F;
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.22);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="dark"] body {
+    color: var(--text);
 }
 
 
@@ -69,6 +92,33 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.theme-toggle {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.15);
 }
 
 .brand {
@@ -438,6 +488,57 @@ button:hover {
 
 .footer a:hover {
     text-decoration: underline;
+}
+
+/* Dark theme surfaces */
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .habit-card,
+[data-theme="dark"] .weekly-chart-section,
+[data-theme="dark"] .empty-state,
+[data-theme="dark"] .add-habit-form input,
+[data-theme="dark"] .emoji-option,
+[data-theme="dark"] .filter-btn {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .progress h2,
+[data-theme="dark"] .section-heading h2,
+[data-theme="dark"] .habit-card h3 {
+    color: #F1F5F9;
+}
+
+[data-theme="dark"] .intro h2 {
+    color: #F1F5F9;
+}
+
+[data-theme="dark"] .intro > p:last-child {
+    color: #CBD5E1;
+}
+
+[data-theme="dark"] .description,
+[data-theme="dark"] .section-heading p,
+[data-theme="dark"] .chart-label,
+[data-theme="dark"] .chart-percentage,
+[data-theme="dark"] .category {
+    color: #A8B4C5;
+}
+
+[data-theme="dark"] .quote-card,
+[data-theme="dark"] .quote-card .quote-text,
+[data-theme="dark"] .quote-card .quote-author,
+[data-theme="dark"] .quote-card .quote-icon {
+    background: #14213A;
+    color: #E2E8F0;
+}
+
+[data-theme="dark"] .weekly-chart-section {
+    box-shadow: var(--shadow-card);
+}
+
+[data-theme="dark"] .chart-bar-wrapper {
+    background: #29384F;
 }
 
 
