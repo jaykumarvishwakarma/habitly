@@ -14,6 +14,27 @@
     --text-muted: #64748b;
     --border: #e2e8f0;
     --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --text-on-dark: #cbd5e1;
+    --teal-soft: #5eead4;
+    --teal-hover: #0f766e;
+    --accent-soft: #ccfbf1;
+    --quote-bg: #e9fbf8;
+    --yellow-soft: #fff7ed;
+    --purple-soft: #ede9fe;
+    --purple: #7c3aed;
+    --success: #15803d;
+    --success-hover: #166534;
+    --orange: #f97316;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --danger-hover: #fecaca;
+    --chart-bar: #a78bfa;
+    --chart-today: #6366f1;
+    --chart-label-today: #4f46e5;
+    --header-border: rgba(255, 255, 255, 0.3);
+    --header-hover: rgba(255, 255, 255, 0.15);
+    --teal-tint: rgba(94, 234, 212, 0.1);
 
     /* Spacing Scale: Multiples of 8px */
     --space-1: 8px;
@@ -38,6 +59,27 @@
     --text: #E2E8F0;
     --text-muted: #A8B4C5;
     --border: #29384F;
+    --surface-alt: #29384F;
+    --text-on-dark: #CBD5E1;
+    --teal-soft: #5eead4;
+    --teal-hover: #2dd4bf;
+    --accent-soft: #173b3a;
+    --quote-bg: #14213A;
+    --yellow-soft: #3b3020;
+    --purple-soft: #30264b;
+    --purple: #c4b5fd;
+    --success: #22c55e;
+    --success-hover: #4ade80;
+    --orange: #fb923c;
+    --danger: #f87171;
+    --danger-soft: #44252b;
+    --danger-hover: #5a3038;
+    --chart-bar: #8b7bd8;
+    --chart-today: #818cf8;
+    --chart-label-today: #a5b4fc;
+    --header-border: rgba(255, 255, 255, 0.3);
+    --header-hover: rgba(255, 255, 255, 0.15);
+    --teal-tint: rgba(94, 234, 212, 0.1);
     --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.22);
     --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
@@ -104,10 +146,10 @@ body {
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--header-border);
     border-radius: 50%;
     background: transparent;
-    color: #ffffff;
+    color: var(--white);
     font-size: 20px;
     cursor: pointer;
 }
@@ -118,7 +160,7 @@ body {
 }
 
 .theme-toggle:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--header-hover);
 }
 
 .brand {
@@ -131,7 +173,7 @@ body {
 }
 
 .date {
-    color: #dbe4ef;
+    color: var(--text-on-dark);
     font-size: 14px;
 }
 
@@ -154,7 +196,7 @@ main.container {
 }
 
 .small-title {
-    color: #5eead4;
+    color: var(--teal-soft);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -167,11 +209,11 @@ main.container {
 }
 
 .intro>p:last-child {
-    color: #cbd5e1;
+    color: var(--text-on-dark);
 }
 
 .quote-card {
-    background: #e9fbf8;
+    background: var(--quote-bg);
     border-left: 4px solid var(--teal);
     border-radius: var(--radius-card);
     margin: -16px 0 var(--space-5);
@@ -258,17 +300,17 @@ main.container {
 }
 
 .green {
-    background: #ccfbf1;
+    background: var(--accent-soft);
     color: var(--teal-dark);
 }
 
 .yellow {
-    background: #fff7ed;
+    background: var(--yellow-soft);
 }
 
 .blue {
-    background: #ede9fe;
-    color: #7c3aed;
+    background: var(--purple-soft);
+    color: var(--purple);
 }
 
 .stat-card strong {
@@ -305,7 +347,7 @@ main.container {
 }
 
 .habit-count {
-    background: #ccfbf1;
+    background: var(--accent-soft);
     color: var(--teal-dark);
     border-radius: 20px;
     font-size: 12px;
@@ -370,7 +412,7 @@ main.container {
 }
 
 .streak {
-    background: #ccfbf1;
+    background: var(--accent-soft);
     color: var(--teal-dark);
 
     border-radius: 20px;
@@ -416,8 +458,8 @@ main.container {
 }
 
 .complete-btn {
-    background: #0f9488;
-    color: #ffffff;
+    background: var(--teal-dark);
+    color: var(--white);
     border: none;
     padding: 8px 12px;
     border-radius: 6px;
@@ -427,15 +469,15 @@ main.container {
 }
 
 .complete-btn:hover {
-    background: #0f766e;
+    background: var(--teal-hover);
 }
 
 .complete-btn.completed {
-    background: #15803d;
+    background: var(--success);
 }
 
 .complete-btn.completed:hover {
-    background: #166534;
+    background: var(--success-hover);
 }
 
 
@@ -472,7 +514,7 @@ button:hover {
 
 .footer {
     background: var(--navy);
-    color: #cbd5e1;
+    color: var(--text-on-dark);
 
     text-align: center;
     font-size: 13px;
@@ -481,7 +523,7 @@ button:hover {
 }
 
 .footer a {
-    color: #5eead4;
+    color: var(--teal-soft);
     font-weight: 600;
     text-decoration: none;
 }
@@ -506,15 +548,15 @@ button:hover {
 [data-theme="dark"] .progress h2,
 [data-theme="dark"] .section-heading h2,
 [data-theme="dark"] .habit-card h3 {
-    color: #F1F5F9;
+    color: var(--white);
 }
 
 [data-theme="dark"] .intro h2 {
-    color: #F1F5F9;
+    color: var(--white);
 }
 
 [data-theme="dark"] .intro > p:last-child {
-    color: #CBD5E1;
+    color: var(--text-on-dark);
 }
 
 [data-theme="dark"] .description,
@@ -522,15 +564,15 @@ button:hover {
 [data-theme="dark"] .chart-label,
 [data-theme="dark"] .chart-percentage,
 [data-theme="dark"] .category {
-    color: #A8B4C5;
+    color: var(--text-muted);
 }
 
 [data-theme="dark"] .quote-card,
 [data-theme="dark"] .quote-card .quote-text,
 [data-theme="dark"] .quote-card .quote-author,
 [data-theme="dark"] .quote-card .quote-icon {
-    background: #14213A;
-    color: #E2E8F0;
+    background: var(--surface);
+    color: var(--border);
 }
 
 [data-theme="dark"] .weekly-chart-section {
@@ -538,7 +580,7 @@ button:hover {
 }
 
 [data-theme="dark"] .chart-bar-wrapper {
-    background: #29384F;
+    background: var(--surface-alt);
 }
 
 
@@ -604,7 +646,7 @@ button:hover {
 
 }
 .habit-streak {
-    color: #f97316;
+    color: var(--orange);
     font-size: 13px;
     font-weight: 600;
     margin-top: 8px;
@@ -620,35 +662,35 @@ button:hover {
 }
 .filter-btn{
     padding: 9px 18px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--border);
     border-radius: 8px;
     background: white;
-    color: #475569;
+    color: var(--text);
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 .filter-btn:hover{
-    background: #f1f5f9;
+    background: var(--surface-alt);
 
 }
 
 .filter-btn.active{
-    background: #15803d;
-    color: white;
-    border-color: #15803d;
+    background: var(--success);
+    color: var(--white);
+    border-color: var(--success);
 }
 
 /* Weekly progress Chart*/
 
 .weekly-chart-section{
-    background: #ffffff;
+    background: var(--surface);
     padding: 24px;
     margin: 25px 0;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--border);
     border-radius: 16px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 15px var(--shadow-card);
 
 }
 
@@ -679,7 +721,7 @@ button:hover {
     width: 100%;
     max-width: 45px;
     height: 150px;
-    background: #f1f5f9;
+    background: var(--surface-alt);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -687,29 +729,29 @@ button:hover {
 .chart-bar{
     width: 100%;
     min-height: 0;
-    background: #a78bfa;
+    background: var(--chart-bar);
     border-radius: 8px;
     transition: height 0.3s ease;
 }
 
 .chart-day.today .chart-bar{
-    background: #6366f1;
+    background: var(--chart-today);
 }
 
 .chart-label{
     font-size: 12px;
-    color: #64748b;
+    color: var(--text-muted);
     font-weight: 500;
 
 }
 .chart-day.today .chart-label{
-    color: #4f46e5;
+    color: var(--chart-label-today);
     font-weight: 700;
 }
 
 .chart-percentage{
     font-size: 12px;
-    color: #334155;
+    color: var(--text);
     font-weight: 600;
 
 }
@@ -777,7 +819,7 @@ button:hover {
     flex: 1;
     min-width: 0;
     padding: 12px 15px;
-    border: 1px solid #dbe2ea;
+    border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 14px;
     font-family: inherit;
@@ -786,13 +828,13 @@ button:hover {
 }
 
 .add-habit-form input:focus {
-    border-color: #14b8a6;
+    border-color: var(--teal);
 
 }
 
 .add-btn {
-    background: #14b8a6;
-    color: #fff;
+    background: var(--teal);
+    color: var(--surface);
     border: none;
     padding: 12px 20px;
     border-radius: 8px;
@@ -810,7 +852,7 @@ button:hover {
 }
 
 .emoji-option {
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border);
     background: white;
     padding: 7px 10px;
     border-radius: 8px;
@@ -822,7 +864,7 @@ button:hover {
 
 
 .emoji-option.selected {
-    border: 2px solid #14b8a6;
+    border: 2px solid var(--teal);
     background: #e6fffb;
 
 }
@@ -837,20 +879,20 @@ button:hover {
 }
 
 .form-message.error {
-    color: #dc2626;
+    color: var(--danger);
 
 }
 
 .form-message.success {
-    color: #16a34a;
+    color: var(--success);
 
 }
 
 /* Delete Button*/
 
 .delete-btn {
-    background: #fee2e2;
-    color: #dc2626;
+    background: var(--danger-soft);
+    color: var(--danger);
     border: none;
     padding: 8px 12px;
     border-radius: 7px;
@@ -860,7 +902,7 @@ button:hover {
 
 
 .delete-btn:hover {
-    background: #fecaca;
+    background: var(--danger-hover);
 
 
 }
@@ -880,11 +922,11 @@ button:hover {
 }
 
 .quote-card{
-    background: #0B1F3A;
-    color:#ffffff;
+    background: var(--navy);
+    color:var(--surface);
     padding:28px;
     border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(11, 31, 58, 0.08);
+    box-shadow: 0 4px 16px var(--shadow-card);
 
 }
 .quote-text{
@@ -896,17 +938,17 @@ button:hover {
 }
 .quote-icon {
     display: inline-block;
-    color: #5eead4;
+    color: var(--teal-soft);
     font-size: 14px;
     font-weight: 700;
-    background: rgba(94, 234, 212, 0.1);
+    background: var(--teal-tint);
     padding: 8px 14px;
     border-radius: 20px;
     margin-bottom: 12px;
 }
 
 #quote-author{
-    color: #5eead4;
+    color: var(--teal-soft);
     text-align: right;
     margin-top: 12px;
     font-size: 14px;
@@ -920,4 +962,67 @@ button:hover {
     .add-btn {
         width: 100%;
     }
+}
+
+
+/* Week 4 accessibility and motion polish */
+button,
+.theme-toggle,
+.complete-btn,
+.delete-btn,
+.filter-btn,
+.add-btn,
+.emoji-option {
+    min-height: 44px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Fix Daily Motivation Card in Dark Mode */
+
+[data-theme="dark"] .quote-card {
+    background: #14213A;
+    border-left-color: #14B8A6;
+}
+
+[data-theme="dark"] .quote-card .quote-label {
+    color: #5EEAD4;
+}
+
+[data-theme="dark"] .quote-card .quote-text {
+    color: #F1F5F9;
+}
+
+[data-theme="dark"] .quote-card .quote-author,
+[data-theme="dark"] #quote-author {
+    color: #5EEAD4;
+}
+
+[data-theme="dark"] .quote-card .quote-icon {
+    color: #5EEAD4;
+    background: rgba(94, 234, 212, 0.1);
+}
+
+/* Strong fix for quote text visibility */
+
+html[data-theme="dark"] .quote-card .quote-text,
+html[data-theme="dark"] #quote-text {
+    color: #F8FAFC !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-shadow: none !important;
 }
