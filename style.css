@@ -1036,23 +1036,15 @@ html[data-theme="dark"] #quote-text {
 @keyframes cardFadeIn {
     0% {
         opacity: 0;
-        transform: translateY(200px) rotate(-10deg) scale(0.5);
-        background: yellow;
-    }
-
-    50% {
-        opacity: 0.5;
-        transform: translateY(-30px) rotate(5deg) scale(1.15);
-        background: orange;
+        transform: translateY(28px) scale(0.96);
     }
 
     100% {
         opacity: 1;
-        transform: translateY(0) rotate(0) scale(1);
-        background: white;
+        transform: translateY(0) scale(1);
     }
 }
 
 .habit-card.new-card {
-    animation: cardFadeIn 4s linear both !important;
+    animation: cardFadeIn 650ms ease-out both;
 }
