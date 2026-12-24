@@ -583,6 +583,12 @@ button:hover {
     background: var(--surface-alt);
 }
 
+/* Keep habit cards dark even where shared surface variables are overridden. */
+[data-theme="dark"] .habit-card {
+    background: #14213A !important;
+    color: var(--text);
+}
+
 
 /*
    TABLET RESPONSIVE - 768px
@@ -1025,4 +1031,28 @@ html[data-theme="dark"] #quote-text {
     opacity: 1 !important;
     visibility: visible !important;
     text-shadow: none !important;
+}
+
+@keyframes cardFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(200px) rotate(-10deg) scale(0.5);
+        background: yellow;
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: translateY(-30px) rotate(5deg) scale(1.15);
+        background: orange;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0) scale(1);
+        background: white;
+    }
+}
+
+.habit-card.new-card {
+    animation: cardFadeIn 4s linear both !important;
 }

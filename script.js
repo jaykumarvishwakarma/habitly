@@ -160,14 +160,14 @@ function escapeHTML(value) {
 
 // CREATE ONE HABIT CARD
 
-function createHabitCard(habit) {
+function createHabitCard(habit,isNew = false) {
 
     const today = getTodayKey();
 
     const isCompleted = habit.completedDates.includes(today);
 
     return `
-        <article class="habit-card">
+        <article class="habit-card ${isNew ? "new-card":""}">
 
             <div class="card-top">
                 <span class="emoji">${escapeHTML(habit.emoji)}</span>
@@ -241,7 +241,7 @@ function filterHabits(){
 // RENDER ALL HABIT CARDS
 
 
-function renderHabits() {
+function renderHabits(newHabitId = null, animateCards = false) {
 
     const habitGrid = document.getElementById("habit-grid");
     const habitCount = document.getElementById("habit-count");
@@ -262,8 +262,9 @@ if (filteredHabits.length === 0) {
         </div>
     `;
 } else {
-    habitGrid.innerHTML = filteredHabits.map(createHabitCard).join("");
-}
+habitGrid.innerHTML = filteredHabits
+    .map(habit => createHabitCard(habit, habit.id === newHabitId || animateCards))
+    .join("");}
 
     const today = getTodayKey();
 
@@ -329,7 +330,7 @@ function addHabit(event) {
     habits.push(newHabit);
 
     saveHabits();
-    renderHabits();
+    renderHabits(newHabit.id);
 
     habitInput.value = "";
 
@@ -460,7 +461,10 @@ if (habitGrid) {
 
         if (completeButton) {
             const habitId = Number(completeButton.dataset.completeId);
-            toggleHabit(habitId);
+            completeButton.classList.remove("pop");
+            void completeButton.offsetWidth;
+            completeButton.classList.add("pop");
+            window.setTimeout(() => toggleHabit(habitId), 180);
         }
     });
 }
@@ -477,7 +481,7 @@ document.querySelectorAll(".filter-btn").forEach(button => {
         button.classList.add("active");
 
 
-            renderHabits();
+            renderHabits(null, true);
 
     });
 });
@@ -517,7 +521,7 @@ function applyTheme(theme) {
 setupTheme();
 setupEmojiPicker();
 updateDate();
-renderHabits();
+renderHabits(null, true);
 
 
 async function loadDailyQuote() {
@@ -604,7 +608,14 @@ function updateBestStreak(){
 
 
     }, 0);
-    bestStreakElement.textContent =`${bestStreak} days`;
+    const nextText = `${bestStreak} days`;
+    if (bestStreakElement.textContent !== nextText) {
+        bestStreakElement.textContent = nextText;
+        bestStreakElement.classList.remove("streak-bump");
+        void bestStreakElement.offsetWidth;
+        bestStreakElement.classList.add("streak-bump");
+        window.setTimeout(() => bestStreakElement.classList.remove("streak-bump"), 400);
+    }
 }
 
 //update weekly progress
@@ -675,7 +686,8 @@ function renderWeeklyChart() {
                 <div class="chart-bar-wrapper">
                     <div
                         class="chart-bar"
-                        style="height: ${percentage}%"
+                        data-target-height="${percentage}%"
+                        style="height: 0%"
                     ></div>
                 </div>
 
@@ -685,4 +697,9 @@ function renderWeeklyChart() {
     }
 
     chartElement.innerHTML = chartHTML;
+    requestAnimationFrame(() => {
+        chartElement.querySelectorAll(".chart-bar").forEach(bar => {
+            bar.style.height = bar.dataset.targetHeight;
+        });
+    });
 }
